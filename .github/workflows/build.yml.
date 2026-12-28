@@ -8,22 +8,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v3
 
       - name: Prepare web files
         run: |
@@ -31,21 +27,20 @@ jobs:
           cp index.html www/
           if [ -f icon.jpg ]; then cp icon.jpg www/; fi
 
-      - name: Initialize Capacitor Android project
+      - name: Setup Capacitor
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "راوي حياتي" "com.rawihayati.app" --web-dir www
+          npx cap init "Rawi Hayati" "com.rawihayati.app" --web-dir www
           npx cap add android
 
-      - name: Build APK
+      - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: rawi-hayati-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
